@@ -185,8 +185,8 @@ func TestGenerateMaskExpression_Hash(t *testing.T) {
 	}
 
 	// Should truncate to 8 chars
-	if !strings.Contains(result, "LEFT") && !strings.Contains(result, "8") {
-		t.Errorf("MaskHash should truncate MD5 to 8 chars")
+	if !strings.Contains(result, "LEFT(MD5(ssn::TEXT), 8)") {
+		t.Errorf("MaskHash should truncate MD5 to 8 chars, got %q", result)
 	}
 }
 
