@@ -135,7 +135,10 @@ Key configuration options:
 | `VALKEY_ASSUME_ROLE_ARN` / `_EXTERNAL_ID` / `_SESSION_NAME` / `_DURATION` | Cross-account role for Valkey IAM (duration 900-43200 s) | - / - / `pgproxy-valkey-<host>-<pid>` / `3600` |
 | `PG_ASSUME_ROLE_ARN` / `_EXTERNAL_ID` / `_SESSION_NAME` / `_DURATION` | Cross-account role for RDS IAM | - / - / - / `3600` |
 | `DATABASE_TYPE` | `postgresql` or `redshift` | `postgresql` |
-| `REDSHIFT_IAM_AUTH`, `REDSHIFT_IAM_USERNAME`, `REDSHIFT_AWS_REGION`, `REDSHIFT_CLUSTER_ID`, `REDSHIFT_DB_NAME`, `REDSHIFT_CREDENTIALS_DURATION`, `REDSHIFT_ASSUME_ROLE_*` | Redshift IAM credentials (see `.env.example`) | - |
+| `REDSHIFT_IAM_AUTH` | Use Redshift IAM credentials | `false` |
+| `REDSHIFT_IAM_USERNAME`, `REDSHIFT_AWS_REGION`, `REDSHIFT_CLUSTER_ID`, `REDSHIFT_DB_NAME` | Redshift IAM settings (database name optional) | - |
+| `REDSHIFT_CREDENTIALS_DURATION` | Credential lifetime in seconds (900–3600) | `900` |
+| `REDSHIFT_ASSUME_ROLE_ARN` / `_EXTERNAL_ID` / `_SESSION_NAME` / `_DURATION` | Cross-account role for Redshift IAM (duration 900–43200 s, at least the credential lifetime) | - / - / `pgproxy-redshift-<host>-<pid>` / `3600` |
 | `REQUIRE_BACKEND_TLS` | Refuse to start unless `PG_BACKEND_URL`, `SHUNT_NODE_URL` and `REPORTER_DB_URL` use `sslmode=verify-full` or `verify-ca`. Set `false` only for local databases without TLS | `true` (since 1.8.0) |
 | `BACKEND_AUTH_STRICT` | Refuse to send a cleartext or MD5 password to a backend or shunt node over plaintext or TLS that does not verify the certificate, or MD5 without `ALLOW_MD5_AUTH`. `false` allows it with a warning logged once | `true` (since 1.8.0) |
 | `MAX_PREAUTH_CONNS` | Most connections that may be authenticating at once (0 = half the connection limit) | `0` |
