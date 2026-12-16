@@ -75,7 +75,7 @@ coverage: clean infra-up
 	go clean -testcache
 	@rm -rf $(COVERAGE_DIR)/bdd
 	@mkdir -p $(COVERAGE_DIR)/bdd
-	GOCOVERDIR=$(PWD)/$(COVERAGE_DIR)/bdd INTEGRATION_TESTS=true GODOG_TAGS="~@real-bedrock" go test -v ./tests/...
+	GOCOVERDIR=$(abspath $(COVERAGE_DIR)/bdd) INTEGRATION_TESTS=true GODOG_TAGS="~@real-bedrock" go test -v ./tests/...
 	@# Convert BDD coverage to text format
 	@echo ""
 	@echo "--- Merging coverage ---"
